@@ -1,0 +1,62 @@
+name: Documentation screenshots and Lighthouse
+on:
+  push:
+    branches: [main]
+    paths: [index.html, 'css/**', 'js/**', '.github/workflows/documentation.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Copy verified screenshots
+        run: |
+          mkdir -p docs/screenshots
+          for profile in desktop mobile; do
+            for theme in light alternate-theme; do
+              file=$(find test-results -path "*$profile*" -name "$theme.png" -print -quit)
+              test -n "$file"
+              cp "$file" "docs/screenshots/$profile-$theme.png"
+            done
+          done
+      - name: Lighthouse
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 &
+          export CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:8000 --chrome-flags="--headless --no-sandbox" --output=json --output-path=docs/lighthouse.json
+      - name: Update README
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('README.md')
+          s=p.read_text()
+          report=json.loads(Path('docs/lighthouse.json').read_text())
+          scores=' | '.join(f"{k}: {round(v['score']*100)}" for k,v in report['categories'].items() if v['score'] is not None)
+          body='\n| Desktop | Mobile |\n| --- | --- |\n| ![Desktop light](docs/screenshots/desktop-light.png) | ![Mobile light](docs/screenshots/mobile-light.png) |\n| ![Desktop dark](docs/screenshots/desktop-alternate-theme.png) | ![Mobile dark](docs/screenshots/mobile-alternate-theme.png) |\n\nLighthouse (CI lab measurement): '+scores+'\n'
+          a='<!-- screenshots:start -->'; b='<!-- screenshots:end -->'
+          p.write_text(s.split(a)[0]+a+body+b+s.split(b)[1])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documentation-evidence
+          path: docs/
+      - name: Commit documentation evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs README.md
+          git diff --cached --quiet || git commit -m "docs: publish verified screenshots and Lighthouse report"
+          git push origin HEAD:main
