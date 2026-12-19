@@ -6,6 +6,7 @@ A responsive, dependency-free corporate website concept and engineering portfoli
 - Semantic HTML and responsive CSS Grid
 - Accessible mobile navigation and reduced-motion support
 - Services and links to real GitHub projects
+- Persistent light/dark theme and accessible project filters
 - No build step or external runtime dependencies
 
 ## Run locally
