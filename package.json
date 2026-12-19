@@ -1,0 +1,12 @@
+{
+  "name": "cavsoft-website",
+  "version": "2.5.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1"
+  }
+}

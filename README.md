@@ -1,5 +1,7 @@
 # CavSoft | Software Company Website
 
+[![Browser tests](https://github.com/cavusogluercument/software_company_project/actions/workflows/browser-tests.yml/badge.svg)](https://github.com/cavusogluercument/software_company_project/actions/workflows/browser-tests.yml)
+
 A bilingual, responsive software company website concept and engineering portfolio demonstration. Built with semantic HTML, CSS and vanilla JavaScript.
 
 ## Features
@@ -53,8 +55,20 @@ README.md        Documentation
 - [x] Image gallery and contact draft
 - [x] Basic SEO metadata and FAQ
 - [ ] Current-version browser screenshots
-- [ ] Automated browser tests and CI
+- [x] Automated browser test and CI configuration (execution pending)
 - [ ] GitHub Pages deployment
 - [ ] Optional contact backend
 
 This is a portfolio demonstration, not a claim of an operating company. Browser validation and image licensing review remain pending.
+
+## Browser testing
+
+Install Node.js and Python, then run:
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Desktop and mobile tests cover navigation, images, theme, localization, filtering and contact drafts. GitHub Actions uploads reports and screenshots as artifacts; the badge reflects actual workflow status. Screenshots are not yet embedded in this README.
