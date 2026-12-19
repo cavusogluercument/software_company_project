@@ -1,6 +1,9 @@
 name: Publish release
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
@@ -28,6 +31,6 @@ jobs:
             echo "Release already exists; refusing to overwrite."
             exit 0
           fi
-          git archive --format=zip --prefix=cavsoft/ HEAD index.html css js img favicon.svg sitemap.xml .nojekyll README.md CHANGELOG.md -o "cavsoft-$version.zip"
+          git archive --format=zip --prefix=cavsoft/ --output="cavsoft-$version.zip" HEAD
           sha256sum "cavsoft-$version.zip" > SHA256SUMS.txt
           gh release create "$tag" "cavsoft-$version.zip" SHA256SUMS.txt --target "$GITHUB_SHA" --title "CavSoft $tag" --notes-file RELEASE_NOTES.md
