@@ -10,6 +10,7 @@ A bilingual, responsive software company website concept and engineering portfol
 - Filterable portfolio with real GitHub project links
 - Technology image gallery using original repository assets
 - Validated contact draft form (no backend, no message transmission)
+- FAQ, reduced-motion-aware hover effects, favicon and social metadata
 - No build step or external runtime dependencies
 
 ## Project gallery
@@ -50,6 +51,7 @@ README.md        Documentation
 - [x] Theme and project filtering
 - [x] Bilingual interface
 - [x] Image gallery and contact draft
+- [x] Basic SEO metadata and FAQ
 - [ ] Current-version browser screenshots
 - [ ] Automated browser tests and CI
 - [ ] GitHub Pages deployment
