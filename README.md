@@ -7,6 +7,7 @@ A responsive, dependency-free corporate website concept and engineering portfoli
 - Accessible mobile navigation and reduced-motion support
 - Services and links to real GitHub projects
 - Persistent light/dark theme and accessible project filters
+- Turkish and English interface with persistent language preference
 - No build step or external runtime dependencies
 
 ## Run locally
