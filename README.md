@@ -4,6 +4,10 @@
 
 A bilingual, responsive software company website concept and engineering portfolio demonstration. Built with semantic HTML, CSS and vanilla JavaScript.
 
+## Live demo
+
+[Open CavSoft](https://cavusogluercument.github.io/software_company_project/) — hosted on GitHub Pages.
+
 ## Features
 
 - Responsive layout and accessible mobile navigation
@@ -56,7 +60,7 @@ README.md        Documentation
 - [x] Basic SEO metadata and FAQ
 - [ ] Current-version browser screenshots
 - [x] Automated browser test and CI configuration (execution pending)
-- [ ] GitHub Pages deployment
+- [x] GitHub Pages deployment (previous build succeeded)
 - [ ] Optional contact backend
 
 This is a portfolio demonstration, not a claim of an operating company. Browser validation and image licensing review remain pending.
