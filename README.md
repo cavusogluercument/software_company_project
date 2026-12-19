@@ -1,28 +1,58 @@
-# CavSoft — Software Company Website
+# CavSoft | Software Company Website
 
-A responsive, dependency-free corporate website concept and engineering portfolio demonstration. This is not a claim of an operating company or commercial services.
+A bilingual, responsive software company website concept and engineering portfolio demonstration. Built with semantic HTML, CSS and vanilla JavaScript.
 
 ## Features
-- Semantic HTML and responsive CSS Grid
-- Accessible mobile navigation and reduced-motion support
-- Services and links to real GitHub projects
-- Persistent light/dark theme and accessible project filters
-- Turkish and English interface with persistent language preference
+
+- Responsive layout and accessible mobile navigation
+- English / Turkish language switching
+- Persistent light and dark themes
+- Filterable portfolio with real GitHub project links
+- Technology image gallery using original repository assets
+- Validated contact draft form (no backend, no message transmission)
 - No build step or external runtime dependencies
+
+## Project gallery
+
+These are original illustrative assets, not screenshots of the current interface.
+
+| Development | Design |
+| --- | --- |
+| ![Development illustration](img/development.jpg) | ![Design illustration](img/design.jpg) |
+| **Company concept** | **Original website preview** |
+| ![Company illustration](img/company.jpg) | ![Original website screenshot](software_company.png) |
+
+The original website preview represents the legacy design, not the current release.
 
 ## Run locally
 
 ```bash
+git clone https://github.com/cavusogluercument/software_company_project.git
+cd software_company_project
 python -m http.server 8000
 ```
 
 Open http://localhost:8000.
 
 ## Structure
-- `index.html` — page content
-- `css/style.css` — responsive design
-- `js/main.js` — mobile navigation
-- `img/` — retained original assets
 
-## Status
-Frontend modernization. Contact backend, browser testing and deployment are future work.
+```text
+index.html       Page content
+css/style.css    Responsive design and themes
+js/main.js       Navigation, filters, localization and draft form
+img/             Original visual assets
+README.md        Documentation
+```
+
+## Roadmap
+
+- [x] Responsive redesign
+- [x] Theme and project filtering
+- [x] Bilingual interface
+- [x] Image gallery and contact draft
+- [ ] Current-version browser screenshots
+- [ ] Automated browser tests and CI
+- [ ] GitHub Pages deployment
+- [ ] Optional contact backend
+
+This is a portfolio demonstration, not a claim of an operating company. Browser validation and image licensing review remain pending.
