@@ -1,0 +1,33 @@
+name: Publish release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Package and publish verified version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 0
+          fi
+          git archive --format=zip --prefix=cavsoft/ HEAD index.html css js img favicon.svg sitemap.xml .nojekyll README.md CHANGELOG.md -o "cavsoft-$version.zip"
+          sha256sum "cavsoft-$version.zip" > SHA256SUMS.txt
+          gh release create "$tag" "cavsoft-$version.zip" SHA256SUMS.txt --target "$GITHUB_SHA" --title "CavSoft $tag" --notes-file RELEASE_NOTES.md
