@@ -72,3 +72,5 @@ npm test
 ```
 
 Desktop and mobile tests cover navigation, images, theme, localization, filtering and contact drafts. GitHub Actions uploads reports and screenshots as artifacts; the badge reflects actual workflow status. Screenshots are not yet embedded in this README.
+
+CI uses Ubuntu 24.04 explicitly to avoid unsupported runner upgrades. The first run failed during Chromium installation on Ubuntu 26.04; the updated runner and Playwright version are pending verification.
