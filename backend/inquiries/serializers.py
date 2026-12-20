@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Inquiry, Customer, Project, Proposal
+from .models import Inquiry, Customer, Project, Proposal, Employee, Task
 
 class InquirySerializer(serializers.ModelSerializer):
     class Meta:
@@ -51,3 +51,21 @@ class ProposalSerializer(serializers.ModelSerializer):
         value=value.upper()
         if value not in {'TRY','USD','EUR','GBP'}: raise serializers.ValidationError('Unsupported currency.')
         return value
+
+class EmployeeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Employee
+        fields=['id','name','work_email','job_title','department','is_active','start_date','created_at']
+        read_only_fields=['id','created_at']
+    def validate_name(self,value):
+        value=value.strip()
+        if len(value)<2: raise serializers.ValidationError('Name must contain at least 2 characters.')
+        return value
+
+class TaskSerializer(serializers.ModelSerializer):
+    project_name=serializers.CharField(source='project.name',read_only=True)
+    assignee_name=serializers.CharField(source='assignee.name',read_only=True)
+    class Meta:
+        model=Task
+        fields=['id','title','description','project','project_name','assignee','assignee_name','status','priority','due_date','created_at']
+        read_only_fields=['id','created_at','project_name','assignee_name']

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Inquiry, Customer, Project, Proposal
+from .models import Inquiry, Customer, Project, Proposal, Employee, Task
 
 @admin.register(Inquiry)
 class InquiryAdmin(admin.ModelAdmin):
@@ -26,3 +26,15 @@ class ProposalAdmin(admin.ModelAdmin):
     list_display=('reference','title','customer','amount','currency','status','valid_until')
     list_filter=('status','currency')
     search_fields=('reference','title','customer__name','customer__company')
+
+@admin.register(Employee)
+class EmployeeAdmin(admin.ModelAdmin):
+    list_display=('name','work_email','job_title','department','is_active')
+    list_filter=('is_active','department')
+    search_fields=('name','work_email','job_title')
+
+@admin.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+    list_display=('title','project','assignee','status','priority','due_date')
+    list_filter=('status','priority','due_date')
+    search_fields=('title','project__name','assignee__name')

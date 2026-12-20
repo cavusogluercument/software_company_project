@@ -47,3 +47,28 @@ class Proposal(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta: ordering=['-created_at']
     def __str__(self): return self.reference
+
+class Employee(models.Model):
+    name=models.CharField(max_length=160)
+    work_email=models.EmailField(unique=True)
+    job_title=models.CharField(max_length=120)
+    department=models.CharField(max_length=100,blank=True)
+    is_active=models.BooleanField(default=True,db_index=True)
+    start_date=models.DateField(null=True,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta: ordering=['name']
+    def __str__(self): return f'{self.name} — {self.job_title}'
+
+class Task(models.Model):
+    STATUS_CHOICES=[('todo','To do'),('in_progress','In progress'),('blocked','Blocked'),('done','Done')]
+    PRIORITY_CHOICES=[('low','Low'),('normal','Normal'),('high','High'),('urgent','Urgent')]
+    title=models.CharField(max_length=180)
+    description=models.TextField(max_length=3000,blank=True)
+    project=models.ForeignKey(Project,on_delete=models.PROTECT,related_name='tasks',null=True,blank=True)
+    assignee=models.ForeignKey(Employee,on_delete=models.PROTECT,related_name='tasks',null=True,blank=True)
+    status=models.CharField(max_length=20,choices=STATUS_CHOICES,default='todo',db_index=True)
+    priority=models.CharField(max_length=20,choices=PRIORITY_CHOICES,default='normal',db_index=True)
+    due_date=models.DateField(null=True,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta: ordering=['due_date','-created_at']
+    def __str__(self): return self.title

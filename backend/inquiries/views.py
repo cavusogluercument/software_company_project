@@ -5,8 +5,8 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
 from rest_framework import status
-from .models import Inquiry, Customer, Project, Proposal
-from .serializers import InquirySerializer, CustomerSerializer, ProjectSerializer, ProposalSerializer
+from .models import Inquiry, Customer, Project, Proposal, Employee, Task
+from .serializers import InquirySerializer, CustomerSerializer, ProjectSerializer, ProposalSerializer, EmployeeSerializer, TaskSerializer
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
@@ -106,3 +106,19 @@ def export_records(request, resource):
             row.append(value)
         writer.writerow(row)
     return response
+
+@api_view(['GET','POST'])
+@permission_classes([IsAdminUser])
+def employees(request): return _collection(request,Employee,EmployeeSerializer)
+
+@api_view(['PATCH'])
+@permission_classes([IsAdminUser])
+def update_employee(request,pk): return _update_record(request,pk,Employee,EmployeeSerializer)
+
+@api_view(['GET','POST'])
+@permission_classes([IsAdminUser])
+def tasks(request): return _collection(request,Task,TaskSerializer)
+
+@api_view(['PATCH'])
+@permission_classes([IsAdminUser])
+def update_task(request,pk): return _update_record(request,pk,Task,TaskSerializer)

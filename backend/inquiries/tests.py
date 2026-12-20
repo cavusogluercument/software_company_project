@@ -29,6 +29,21 @@ class InquiryApiTests(APITestCase):
   user=get_user_model().objects.create_user(username='exportstaff2',password='Strong-Test-Password-123!',is_staff=True)
   self.client.force_authenticate(user=user)
   self.assertEqual(self.client.get('/api/export/unknown/').status_code,status.HTTP_404_NOT_FOUND)
+
+ def test_staff_can_manage_employee_and_task(self):
+  user=get_user_model().objects.create_user(username='hrmanager',password='Strong-Test-Password-123!',is_staff=True)
+  self.client.force_authenticate(user=user)
+  employee=self.client.post('/api/employees/',{'name':'Alex Morgan','work_email':'alex@cavsoft.example','job_title':'Software Engineer','department':'Engineering'},format='json')
+  self.assertEqual(employee.status_code,status.HTTP_201_CREATED)
+  task=self.client.post('/api/tasks/',{'title':'Prepare release checklist','assignee':employee.data['id'],'status':'todo','priority':'high'},format='json')
+  self.assertEqual(task.status_code,status.HTTP_201_CREATED)
+  update=self.client.patch(f"/api/tasks/{task.data['id']}/",{'status':'in_progress'},format='json')
+  self.assertEqual(update.status_code,status.HTTP_200_OK)
+  self.assertEqual(update.data['status'],'in_progress')
+ def test_hr_and_tasks_are_staff_only(self):
+  self.assertEqual(self.client.get('/api/employees/').status_code,status.HTTP_401_UNAUTHORIZED)
+  self.assertEqual(self.client.get('/api/tasks/').status_code,status.HTTP_401_UNAUTHORIZED)
+
  def test_health_endpoint(self):
   response=self.client.get('/api/health/')
   self.assertEqual(response.status_code,status.HTTP_200_OK)
