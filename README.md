@@ -20,6 +20,12 @@ https://cavusogluercument.github.io/software_company_project/
 ## Important transparency
 CavSoft is presented as an independent software and engineering brand / portfolio concept. This website does not claim verified company registration, employees, customer references, certifications, office locations or commercial delivery history. The enquiry form is a front-end demonstration and does not send or store messages. Confirm all business details before representing the brand as a registered operating company.
 
+## Management workspace preview
+
+A responsive static admin UI is available at `admin.html`, with overview, inquiries, customers, projects, proposals, reports and settings modules. It uses illustrative sample records only and is not connected to the Django backend. Automated Playwright screenshots for every module are published under `docs/screenshots/modules/`.
+
+[Open management workspace preview](https://cavusogluercument.github.io/software_company_project/admin.html)
+
 ## Backend foundation\n\nA Django REST API and admin backend is included in `backend/`. It provides validated enquiry intake, a staff admin, configurable CORS, HTTPS security settings and anonymous rate limiting. It is not deployed or connected to the static frontend yet; follow `backend/README.md` to configure and deploy it before accepting real enquiries.\n\n## Run locally
 ```bash
 git clone https://github.com/cavusogluercument/software_company_project.git
@@ -33,6 +39,7 @@ Playwright browser tests run in GitHub Actions for desktop and mobile. Lighthous
 
 ## Structure
 - `index.html` — corporate website content
+- `admin.html` — management workspace UI preview
 - `services.html` — detailed service catalogue
 - `privacy.html` — transparent demo privacy notice
 - `css/style.css` — responsive design system

@@ -2,7 +2,7 @@ name: Documentation screenshots and Lighthouse
 on:
   push:
     branches: [main]
-    paths: [index.html, 'css/**', 'js/**', '.github/workflows/documentation.yml']
+    paths: [index.html, admin.html, 'css/**', 'js/**', 'tests/**', '.github/workflows/documentation.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,6 +29,14 @@ jobs:
               test -n "$file"
               cp "$file" "docs/screenshots/$profile-$theme.png"
             done
+          done
+      - name: Copy management module screenshots
+        run: |
+          mkdir -p docs/screenshots/modules
+          for module in overview inquiries customers projects proposals reports settings; do
+            file=$(find test-results -name "module-$module.png" -print -quit)
+            test -n "$file"
+            cp "$file" "docs/screenshots/modules/$module.png"
           done
       - name: Lighthouse
         run: |
