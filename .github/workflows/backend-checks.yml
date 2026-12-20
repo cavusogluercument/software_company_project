@@ -9,6 +9,8 @@ on:
 jobs:
   django-check:
     runs-on: ubuntu-24.04
+    env:
+      DJANGO_DEBUG: '1'
     defaults:
       run:
         working-directory: backend
