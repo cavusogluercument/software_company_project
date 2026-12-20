@@ -40,6 +40,8 @@ class InquiryApiTests(APITestCase):
   update=self.client.patch(f"/api/tasks/{task.data['id']}/",{'status':'in_progress'},format='json')
   self.assertEqual(update.status_code,status.HTTP_200_OK)
   self.assertEqual(update.data['status'],'in_progress')
+  task.refresh_from_db()
+  self.assertEqual(task.status,'in_progress')
  def test_staff_can_export_employee_and_task_csv(self):
   user=get_user_model().objects.create_user(username='ops-export',password='Strong-Test-Password-123!',is_staff=True)
   self.client.force_authenticate(user=user)

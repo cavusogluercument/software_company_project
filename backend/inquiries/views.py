@@ -63,6 +63,7 @@ def _update_record(request, pk, model, serializer_class):
     item=get_object_or_404(model,pk=pk)
     serializer=serializer_class(item,data=request.data,partial=True)
     if serializer.is_valid():
+        serializer.save()
         return Response(serializer.data)
     return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
