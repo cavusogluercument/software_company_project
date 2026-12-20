@@ -4,6 +4,17 @@ from rest_framework import status
 from .models import Inquiry, Customer, Project, Proposal
 
 class InquiryApiTests(APITestCase):
+ def test_staff_can_obtain_jwt_pair(self):
+  user=get_user_model().objects.create_user(username='jwtstaff',password='Strong-Test-Password-123!',is_staff=True)
+  response=self.client.post('/api/auth/token/',{'username':'jwtstaff','password':'Strong-Test-Password-123!'},format='json')
+  self.assertEqual(response.status_code,status.HTTP_200_OK)
+  self.assertIn('access',response.data)
+  self.assertIn('refresh',response.data)
+ def test_non_staff_cannot_obtain_jwt_pair(self):
+  get_user_model().objects.create_user(username='regular',password='Strong-Test-Password-123!')
+  response=self.client.post('/api/auth/token/',{'username':'regular','password':'Strong-Test-Password-123!'},format='json')
+  self.assertEqual(response.status_code,status.HTTP_400_BAD_REQUEST)
+
  def test_health_endpoint(self):
   response=self.client.get('/api/health/')
   self.assertEqual(response.status_code,status.HTTP_200_OK)

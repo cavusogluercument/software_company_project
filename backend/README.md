@@ -28,3 +28,7 @@ Set `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS` in th
 - `POST /api/inquiries/` JSON body: `{ "name": "Example Person", "email": "person@example.com", "company": "Example Ltd", "service": "Custom software", "message": "I would like to discuss a project." }`
 
 Admin: `/admin/`. Create a superuser after migration.
+
+
+## Staff API authentication
+Management endpoints use JWT bearer tokens. Staff users can obtain a token pair at `POST /api/auth/token/` with username and password; refresh at `POST /api/auth/token/refresh/`. Non-staff accounts are rejected. Send the access token as `Authorization: Bearer <access>`. Configure HTTPS, CORS and CSRF/session settings for the actual deployed origin before connecting the browser admin preview. Never expose tokens in logs or commit credentials.
