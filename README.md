@@ -33,6 +33,7 @@ Staff-only APIs now support customer, project and proposal listing and creation,
 - `GET/POST /api/customers/` and `PATCH /api/customers/{id}/`
 - `GET/POST /api/projects/` and `PATCH /api/projects/{id}/`
 - `GET/POST /api/proposals/` and `PATCH /api/proposals/{id}/`
+- `GET /api/export/{customers|projects|proposals|inquiries}/` downloads staff-only CSV exports with spreadsheet formula-injection mitigation.
 
 All management endpoints require a staff account.
 
