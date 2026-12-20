@@ -15,6 +15,20 @@ class InquiryApiTests(APITestCase):
   response=self.client.post('/api/auth/token/',{'username':'regular','password':'Strong-Test-Password-123!'},format='json')
   self.assertEqual(response.status_code,status.HTTP_400_BAD_REQUEST)
 
+ def test_csv_export_requires_staff(self):
+  self.assertEqual(self.client.get('/api/export/customers/').status_code,status.HTTP_401_UNAUTHORIZED)
+ def test_staff_can_export_customer_csv(self):
+  user=get_user_model().objects.create_user(username='exportstaff',password='Strong-Test-Password-123!',is_staff=True)
+  Customer.objects.create(name='CSV Customer',email='csv@example.com')
+  self.client.force_authenticate(user=user)
+  response=self.client.get('/api/export/customers/')
+  self.assertEqual(response.status_code,status.HTTP_200_OK)
+  self.assertIn('text/csv',response['Content-Type'])
+  self.assertIn(b'CSV Customer',response.content)
+ def test_unknown_export_resource_is_not_found(self):
+  user=get_user_model().objects.create_user(username='exportstaff2',password='Strong-Test-Password-123!',is_staff=True)
+  self.client.force_authenticate(user=user)
+  self.assertEqual(self.client.get('/api/export/unknown/').status_code,status.HTTP_404_NOT_FOUND)
  def test_health_endpoint(self):
   response=self.client.get('/api/health/')
   self.assertEqual(response.status_code,status.HTTP_200_OK)

@@ -1,4 +1,6 @@
 from django.shortcuts import get_object_or_404
+from django.http import HttpResponse
+import csv
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.response import Response
@@ -75,3 +77,32 @@ def update_project(request,pk): return _update_record(request,pk,Project,Project
 @api_view(['PATCH'])
 @permission_classes([IsAdminUser])
 def update_proposal(request,pk): return _update_record(request,pk,Proposal,ProposalSerializer)
+
+
+@api_view(['GET'])
+@permission_classes([IsAdminUser])
+def export_records(request, resource):
+    configs = {
+        'customers': (Customer.objects.all(), ['id','name','company','email','phone','created_at']),
+        'projects': (Project.objects.select_related('customer').all(), ['id','name','customer_id','status','start_date','due_date','created_at']),
+        'proposals': (Proposal.objects.select_related('customer').all(), ['id','reference','customer_id','title','amount','currency','status','valid_until','created_at']),
+        'inquiries': (Inquiry.objects.all(), ['id','name','email','company','service','status','created_at']),
+    }
+    if resource not in configs:
+        return Response({'detail':'Unknown export resource.'},status=status.HTTP_404_NOT_FOUND)
+    queryset, fields = configs[resource]
+    response=HttpResponse(content_type='text/csv; charset=utf-8')
+    response['Content-Disposition']=f'attachment; filename="cavsoft-{resource}.csv"'
+    response.write('\\ufeff')
+    writer=csv.writer(response)
+    writer.writerow(fields)
+    for item in queryset.iterator():
+        row=[]
+        for field in fields:
+            value=getattr(item,field,'')
+            value='' if value is None else str(value)
+            if value.startswith(('=','+','-','@','\\t','\\r')):
+                value="'"+value
+            row.append(value)
+        writer.writerow(row)
+    return response

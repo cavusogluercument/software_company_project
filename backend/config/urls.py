@@ -7,6 +7,7 @@ from inquiries import views
 urlpatterns=[
  path('admin/',admin.site.urls),
  path('api/health/',views.health),
+ path('api/export/<str:resource>/',views.export_records),
  path('api/auth/token/',StaffTokenObtainPairView.as_view(),name='token_obtain_pair'),
  path('api/auth/token/refresh/',TokenRefreshView.as_view(),name='token_refresh'),
  path('api/inquiries/',views.create_inquiry),
