@@ -20,13 +20,13 @@ https://cavusogluercument.github.io/software_company_project/
 ## Important transparency
 CavSoft is presented as an independent software and engineering brand / portfolio concept. This website does not claim verified company registration, employees, customer references, certifications, office locations or commercial delivery history. The enquiry form is currently a front-end demonstration and does not send or store messages; the backend API is not deployed or connected yet. Confirm all business details before representing the brand as a registered operating company.
 
-## Management workspace preview
+## CRM API modules\n\nStaff-only APIs now support customer, project and proposal listing and creation, plus partial updates. Customer deletion is intentionally omitted to preserve linked business records. Amounts must be positive and project dates are validated.\n\n- `GET/POST /api/customers/` and `PATCH /api/customers/{id}/`\n- `GET/POST /api/projects/` and `PATCH /api/projects/{id}/`\n- `GET/POST /api/proposals/` and `PATCH /api/proposals/{id}/`\n\nAll management endpoints require a staff account.\n\n## Management workspace preview
 
 A responsive static admin UI is available at `admin.html`, with overview, inquiries, customers, projects, proposals, reports and settings modules. It uses illustrative sample records only and is not connected to the Django backend. Automated Playwright screenshots for every module are published under `docs/screenshots/modules/`.
 
 [Open management workspace preview](https://cavusogluercument.github.io/software_company_project/admin.html)
 
-## Backend foundation\n\nA Django REST API and admin backend is included in `backend/`. It provides validated public enquiry intake, staff-only inquiry listing and status updates, Django admin, configurable CORS, HTTPS security settings and anonymous rate limiting. It is not deployed or connected to the static frontend yet; follow `backend/README.md` to configure and deploy it before accepting real enquiries.\n\n## Run locally
+## Backend foundation\n\nA Django REST API and admin backend is included in `backend/`. It provides validated public enquiry intake, staff-only inquiry, customer, project and proposal management, Django admin, configurable CORS, HTTPS security settings and anonymous rate limiting. It is not deployed or connected to the static frontend yet; follow `backend/README.md` to configure and deploy it before accepting real enquiries.\n\n## Run locally
 ```bash
 git clone https://github.com/cavusogluercument/software_company_project.git
 cd software_company_project
