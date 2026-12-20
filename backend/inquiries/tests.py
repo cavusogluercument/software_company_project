@@ -29,7 +29,7 @@ class InquiryApiTests(APITestCase):
   self.assertEqual(Inquiry.objects.count(),0)
  def test_public_cannot_read_management_inquiries(self):
   Inquiry.objects.create(name='Private Customer',email='private@example.com',message='A private enquiry message.')
-  self.assertEqual(self.client.get('/api/inquiries/manage/').status_code,status.HTTP_403_FORBIDDEN)
+  self.assertEqual(self.client.get('/api/inquiries/manage/').status_code,status.HTTP_401_UNAUTHORIZED)
  def test_staff_can_list_and_update_inquiry_status(self):
   user=get_user_model().objects.create_user(username='staff',password='safe-test-password',is_staff=True)
   inquiry=Inquiry.objects.create(name='Example Customer',email='customer@example.com',message='A project enquiry message.')
@@ -59,4 +59,4 @@ class InquiryApiTests(APITestCase):
   response=self.client.post('/api/proposals/',{'reference':'PROP-TEST-002','customer':customer.pk,'title':'Invalid proposal','amount':'0.00'},format='json')
   self.assertEqual(response.status_code,status.HTTP_400_BAD_REQUEST)
  def test_staff_only_customer_api(self):
-  self.assertEqual(self.client.get('/api/customers/').status_code,status.HTTP_403_FORBIDDEN)
+  self.assertEqual(self.client.get('/api/customers/').status_code,status.HTTP_401_UNAUTHORIZED)

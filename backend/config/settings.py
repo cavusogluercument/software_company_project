@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-change-me')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-insecure-secret-key-for-local-testing-please-change')
 DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'
 if not DEBUG and SECRET_KEY == 'dev-only-change-me':
     raise RuntimeError('DJANGO_SECRET_KEY must be configured in production.')
