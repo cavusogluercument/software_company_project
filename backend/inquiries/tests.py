@@ -40,8 +40,8 @@ class InquiryApiTests(APITestCase):
   update=self.client.patch(f"/api/tasks/{task.data['id']}/",{'status':'in_progress'},format='json')
   self.assertEqual(update.status_code,status.HTTP_200_OK)
   self.assertEqual(update.data['status'],'in_progress')
-  task.refresh_from_db()
-  self.assertEqual(task.status,'in_progress')
+  from .models import Task
+  self.assertEqual(Task.objects.get(pk=task.data['id']).status,'in_progress')
  def test_staff_can_export_employee_and_task_csv(self):
   user=get_user_model().objects.create_user(username='ops-export',password='Strong-Test-Password-123!',is_staff=True)
   self.client.force_authenticate(user=user)
@@ -96,3 +96,15 @@ class InquiryApiTests(APITestCase):
   self.assertEqual(response.status_code,status.HTTP_400_BAD_REQUEST)
  def test_staff_only_customer_api(self):
   self.assertEqual(self.client.get('/api/customers/').status_code,status.HTTP_401_UNAUTHORIZED)
+
+ def test_finance_staff_only_and_positive_amount(self):
+  self.assertEqual(self.client.get('/api/finance/').status_code,status.HTTP_401_UNAUTHORIZED)
+  user=get_user_model().objects.create_user(username='finance',password='Strong-Test-Password-123!',is_staff=True)
+  self.client.force_authenticate(user=user)
+  payload={'reference':'FIN-001','title':'Service revenue','kind':'income','amount':'100.00'}
+  response=self.client.post('/api/finance/',payload,format='json')
+  self.assertEqual(response.status_code,status.HTTP_201_CREATED)
+  update=self.client.patch(f"/api/finance/{response.data['id']}/",{'status':'settled'},format='json')
+  self.assertEqual(update.data['status'],'settled')
+  payload.update(reference='FIN-002',amount='-1.00')
+  self.assertEqual(self.client.post('/api/finance/',payload,format='json').status_code,status.HTTP_400_BAD_REQUEST)

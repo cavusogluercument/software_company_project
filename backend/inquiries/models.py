@@ -72,3 +72,15 @@ class Task(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta: ordering=['due_date','-created_at']
     def __str__(self): return self.title
+
+class FinanceEntry(models.Model):
+    reference=models.CharField(max_length=40,unique=True)
+    title=models.CharField(max_length=180)
+    kind=models.CharField(max_length=10,choices=[('income','Income'),('expense','Expense')])
+    amount=models.DecimalField(max_digits=12,decimal_places=2)
+    currency=models.CharField(max_length=3,default='TRY')
+    status=models.CharField(max_length=10,choices=[('pending','Pending'),('settled','Settled')],default='pending')
+    due_date=models.DateField(null=True,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta: ordering=['-created_at']
+    def __str__(self): return self.reference

@@ -125,3 +125,14 @@ def tasks(request): return _collection(request,Task,TaskSerializer)
 @api_view(['PATCH'])
 @permission_classes([IsAdminUser])
 def update_task(request,pk): return _update_record(request,pk,Task,TaskSerializer)
+
+from .models import FinanceEntry
+from .serializers import FinanceEntrySerializer
+
+@api_view(['GET','POST'])
+@permission_classes([IsAdminUser])
+def finance(request): return _collection(request,FinanceEntry,FinanceEntrySerializer)
+
+@api_view(['PATCH'])
+@permission_classes([IsAdminUser])
+def update_finance(request,pk): return _update_record(request,pk,FinanceEntry,FinanceEntrySerializer)

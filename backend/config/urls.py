@@ -23,4 +23,6 @@ urlpatterns=[
  path('api/employees/<int:pk>/',views.update_employee),
  path('api/tasks/',views.tasks),
  path('api/tasks/<int:pk>/',views.update_task),
+ path('api/finance/',views.finance),
+ path('api/finance/<int:pk>/',views.update_finance),
 ]

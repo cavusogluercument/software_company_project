@@ -69,3 +69,18 @@ class TaskSerializer(serializers.ModelSerializer):
         model=Task
         fields=['id','title','description','project','project_name','assignee','assignee_name','status','priority','due_date','created_at']
         read_only_fields=['id','created_at','project_name','assignee_name']
+
+from .models import FinanceEntry
+
+class FinanceEntrySerializer(serializers.ModelSerializer):
+    class Meta:
+        model=FinanceEntry
+        fields='__all__'
+        read_only_fields=['id','created_at']
+    def validate_amount(self,value):
+        if value<=0: raise serializers.ValidationError('Amount must be positive.')
+        return value
+    def validate_currency(self,value):
+        value=value.upper()
+        if value not in {'TRY','USD','EUR','GBP'}: raise serializers.ValidationError('Unsupported currency.')
+        return value

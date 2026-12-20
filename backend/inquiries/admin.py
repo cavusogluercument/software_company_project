@@ -38,3 +38,11 @@ class TaskAdmin(admin.ModelAdmin):
     list_display=('title','project','assignee','status','priority','due_date')
     list_filter=('status','priority','due_date')
     search_fields=('title','project__name','assignee__name')
+
+from .models import FinanceEntry
+
+@admin.register(FinanceEntry)
+class FinanceEntryAdmin(admin.ModelAdmin):
+    list_display=('reference','title','kind','amount','currency','status','due_date')
+    list_filter=('kind','currency','status')
+    search_fields=('reference','title')

@@ -78,3 +78,6 @@ Playwright browser tests run in GitHub Actions for desktop and mobile. Lighthous
 - `img/` — visual assets from the existing project archive
 - `tests/` — Playwright browser tests
 - `.github/workflows/` — CI, documentation and release workflows
+
+## Finance ledger
+Staff-only `GET/POST /api/finance/` and `PATCH /api/finance/{id}/` manage income and expense entries, currency, settlement status and due dates. This is an internal operational ledger, not a statutory accounting or electronic invoicing system. Available in Django admin.
