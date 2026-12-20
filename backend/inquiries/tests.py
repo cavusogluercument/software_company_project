@@ -40,6 +40,11 @@ class InquiryApiTests(APITestCase):
   update=self.client.patch(f"/api/tasks/{task.data['id']}/",{'status':'in_progress'},format='json')
   self.assertEqual(update.status_code,status.HTTP_200_OK)
   self.assertEqual(update.data['status'],'in_progress')
+ def test_staff_can_export_employee_and_task_csv(self):
+  user=get_user_model().objects.create_user(username='ops-export',password='Strong-Test-Password-123!',is_staff=True)
+  self.client.force_authenticate(user=user)
+  self.assertEqual(self.client.get('/api/export/employees/').status_code,status.HTTP_200_OK)
+  self.assertEqual(self.client.get('/api/export/tasks/').status_code,status.HTTP_200_OK)
  def test_hr_and_tasks_are_staff_only(self):
   self.assertEqual(self.client.get('/api/employees/').status_code,status.HTTP_401_UNAUTHORIZED)
   self.assertEqual(self.client.get('/api/tasks/').status_code,status.HTTP_401_UNAUTHORIZED)

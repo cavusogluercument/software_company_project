@@ -33,13 +33,15 @@ Staff-only APIs now support customer, project and proposal listing and creation,
 - `GET/POST /api/customers/` and `PATCH /api/customers/{id}/`
 - `GET/POST /api/projects/` and `PATCH /api/projects/{id}/`
 - `GET/POST /api/proposals/` and `PATCH /api/proposals/{id}/`
-- `GET /api/export/{customers|projects|proposals|inquiries}/` downloads staff-only CSV exports with spreadsheet formula-injection mitigation.
+- `GET /api/export/{customers|projects|proposals|inquiries|employees|tasks}/` downloads staff-only CSV exports with spreadsheet formula-injection mitigation.
+- `GET/POST /api/employees/` and `PATCH /api/employees/{id}/` manage the minimal staff directory.
+- `GET/POST /api/tasks/` and `PATCH /api/tasks/{id}/` manage assignments, priorities and due dates.
 
 All management endpoints require a staff account.
 
 ## Management workspace preview
 
-A responsive static admin UI is available at `admin.html`, with overview, inquiries, customers, projects, proposals, reports and settings modules. It uses illustrative sample records only and is not connected to the Django backend. Automated Playwright screenshots for every module are published under `docs/screenshots/modules/`.
+A responsive static admin UI is available at `admin.html`, with overview, inquiries, customers, projects, people, tasks, proposals, reports and settings modules. It uses illustrative sample records only and is not connected to the Django backend. Automated Playwright screenshots for every module are published under `docs/screenshots/modules/`.
 
 [Open management workspace preview](https://cavusogluercument.github.io/software_company_project/admin.html)
 

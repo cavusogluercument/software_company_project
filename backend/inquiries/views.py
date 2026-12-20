@@ -87,6 +87,8 @@ def export_records(request, resource):
         'projects': (Project.objects.select_related('customer').all(), ['id','name','customer_id','status','start_date','due_date','created_at']),
         'proposals': (Proposal.objects.select_related('customer').all(), ['id','reference','customer_id','title','amount','currency','status','valid_until','created_at']),
         'inquiries': (Inquiry.objects.all(), ['id','name','email','company','service','status','created_at']),
+        'employees': (Employee.objects.all(), ['id','name','work_email','job_title','department','is_active','start_date']),
+        'tasks': (Task.objects.select_related('project','assignee').all(), ['id','title','project_id','assignee_id','status','priority','due_date']),
     }
     if resource not in configs:
         return Response({'detail':'Unknown export resource.'},status=status.HTTP_404_NOT_FOUND)
