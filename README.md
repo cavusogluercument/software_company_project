@@ -13,6 +13,7 @@ https://cavusogluercument.github.io/software_company_project/
 - Four-stage delivery approach
 - Selected engineering case studies linking to source repositories
 - Company profile, engineering principles, FAQ and project enquiry interface
+- Dedicated service catalogue and privacy information page
 - Turkish / English, persistent themes and accessible mobile navigation
 - Search metadata, sitemap, favicon and reduced-motion support
 
@@ -32,6 +33,8 @@ Playwright browser tests run in GitHub Actions for desktop and mobile. Lighthous
 
 ## Structure
 - `index.html` — corporate website content
+- `services.html` — detailed service catalogue
+- `privacy.html` — transparent demo privacy notice
 - `css/style.css` — responsive design system
 - `js/main.js` — navigation, localization, theme, filters and enquiry draft
 - `img/` — visual assets from the existing project archive
