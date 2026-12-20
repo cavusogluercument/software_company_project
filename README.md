@@ -20,6 +20,12 @@ https://cavusogluercument.github.io/software_company_project/
 ## Important transparency
 CavSoft is presented as an independent software and engineering brand / portfolio concept. This website does not claim verified company registration, employees, customer references, certifications, office locations or commercial delivery history. The enquiry form is currently a front-end demonstration and does not send or store messages; the backend API is not deployed or connected yet. Confirm all business details before representing the brand as a registered operating company.
 
+## Staff authentication and live CRM connection
+
+The management preview now includes an API connection form. Configure a deployed HTTPS API base URL and authenticate with a Django staff account; the JWT access token is held in memory for the current tab. The static Pages site does not host the Django API, so this feature requires a separately deployed backend and matching CORS configuration.
+
+Staff JWT endpoints: `POST /api/auth/token/` and `POST /api/auth/token/refresh/`. Non-staff accounts are rejected.
+
 ## CRM API modules
 
 Staff-only APIs now support customer, project and proposal listing and creation, plus partial updates. Customer deletion is intentionally omitted to preserve linked business records. Amounts must be positive and project dates are validated.
